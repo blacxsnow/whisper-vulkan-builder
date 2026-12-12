@@ -12,9 +12,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INVOKE_DIR="$PWD"
 cd "$ROOT"
 
-VENV="${VENV:-$PWD/.venv}"
+VENV="${VENV:-$INVOKE_DIR/.venv}"
 PY="$VENV/bin/python"
 PIP="$VENV/bin/pip"
 VERSION="${PYWHISPERCPP_VERSION:-1.5.1}"
@@ -22,7 +23,7 @@ JOBS="${JOBS:-3}"
 SPIRV_PREFIX="${SPIRV_PREFIX:-}"
 SPIRV_INCLUDE_DIR="${SPIRV_INCLUDE_DIR:-}"
 CONSTRAINTS="${CONSTRAINTS:-$ROOT/build-constraints.txt}"
-TMPDIR="${TMPDIR:-$PWD/.build-tmp}"
+TMPDIR="${TMPDIR:-$INVOKE_DIR/.build-tmp}"
 
 if [[ ! -x "$PY" ]]; then
     echo "No Python environment at $VENV" >&2
