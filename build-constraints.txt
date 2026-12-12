@@ -1,0 +1,3 @@
+# Keep whisper.cpp's bundled CMake happy: it predates CMake 4's compatibility
+# checks. pip only applies constraints to the isolated build env on pip < 26.
+cmake<4
